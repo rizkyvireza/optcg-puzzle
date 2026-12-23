@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0c1d26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Lethal Check</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@700;800;900&display=swap">
+<style>
+:root{color-scheme:dark;--sea:#0c1d26;--deep:#081419;--opp:#17343c;--oppl:#2d5660;--me:#43202a;--mel:#7b3a48;--paper:#fbf3e2;--ink:#14232b;--glow:#5fe0ff;--hit:#ff5b4a;--don:#ffd34d;--mut:#9db4bb;
+--cw:100px;--body:"Sofia Sans",system-ui,sans-serif;--num:"Sofia Sans Extra Condensed","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
+body{background:var(--sea);color:var(--paper);font:16px/1.4 var(--body);-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;background:#22454f;font-weight:700}
+.btn.p{background:var(--paper);color:var(--ink)}.btn:disabled{opacity:.4;cursor:default}
+.btn.s{min-height:36px;padding:4px 12px;font-size:15px}
+h1,h2,h3{font-family:var(--num);font-weight:900;line-height:.95;margin:0}
+[hidden]{display:none!important}
+/* home */
+#home{max-width:1180px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 20px 60px}
+#home header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+#home h1{font-size:clamp(52px,9vw,96px)}
+#home header p{margin:0;color:var(--mut);max-width:44ch}
+.streak{font:800 26px/1 var(--num)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pz{position:relative;display:block;text-align:left;height:clamp(220px,40vh,380px);overflow:hidden;background:var(--deep);border-radius:6px}
+.pz i{position:absolute;inset:0;background-size:cover;background-position:50% 14%}
+.pz i{background-repeat:no-repeat;background-size:64% auto}.pz .a{clip-path:polygon(0 0,57% 0,43% 100%,0 100%);background-position:0 12%}.pz .b{clip-path:polygon(58.5% 0,100% 0,100% 100%,44.5% 100%);background-position:100% 12%}
+.pz::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#081419 78%)}
+.pz div{position:absolute;z-index:1;left:14px;right:14px;bottom:12px}
+.pz h3{font-size:30px}.pz span{color:var(--mut);font-size:15px}
+.pz b{position:absolute;z-index:1;top:0;right:0;padding:4px 12px;font:800 20px/1.2 var(--num);background:var(--paper);color:var(--ink);border-radius:0 0 0 6px}
+.pz.win b{background:#8fe3a8}.pz.late b{background:var(--don)}.pz.fail b{background:var(--hit);color:#fff}
+#home h2{font-size:32px;margin:38px 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.arch{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.arch>div{background:#122a34;border-radius:6px;padding:10px 12px}.arch p{margin:0 0 6px;font-weight:700}
+.dot{width:40px;height:40px;border-radius:6px;background:#22454f;font:800 18px var(--num)}.dot.win{background:#8fe3a8;color:var(--ink)}.dot.late{background:var(--don);color:var(--ink)}.dot.fail{background:var(--hit)}
+/* game shell */
+#game{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"brief mats ohand" "insp mats dock" "hand mats dock";gap:0 14px;padding:8px 12px;--cw:min(calc((100dvh - 122px)/5.7),calc((100vw - 500px)/6.6),150px)}
+#brief{grid-area:brief}#brief h2{font-size:30px;margin:8px 0 6px}#brief p{margin:0 0 8px;color:var(--mut);font-size:15px;max-width:42ch}
+#bar{display:flex;gap:6px;flex-wrap:wrap}
+#insp{grid-area:insp;overflow:auto;padding:8px 0;display:flex;gap:12px;align-items:flex-start}
+#insp .big{width:min(46%,170px);flex:none}
+.txt{font-size:14px;line-height:1.42}.txt h3{font-size:24px;margin-bottom:4px}.txt small{color:var(--mut);display:block;margin-bottom:6px;font-size:13px}.txt p{margin:0 0 6px}.txt em{font-style:normal;font-weight:700;color:var(--glow)}
+#mats{grid-area:mats;display:grid;align-content:center}
+.mat{display:grid;grid-template-columns:var(--cw) repeat(5,var(--cw));gap:7px 9px;padding:9px;background:var(--opp);border:2px solid var(--oppl)}
+.mat.o{border-radius:10px 10px 0 0;border-bottom:0}.mat.m{background:var(--me);border-color:var(--mel);border-radius:0 0 10px 10px;border-top:0}
+.slot{width:var(--cw);height:calc(var(--cw)*1.397);border-radius:calc(var(--cw)*.05);background:#00000030;position:relative;display:grid;place-items:center;color:#ffffff66;font-size:clamp(10px,calc(var(--cw)*.13),14px)}
+.life{grid-row:span 2;height:auto;align-self:stretch;background:#00000038;align-content:start;padding-top:4px}
+.o .life{grid-column:6;grid-row:1/3}.life .n{font:900 calc(var(--cw)*.46)/.9 var(--num);color:var(--paper)}
+.life .stk{position:relative;width:86%;height:100%}.life .bk{position:absolute;left:0;width:100%;aspect-ratio:1.397}
+.life{grid-template-rows:auto auto 1fr}
+#seam{height:46px;background:var(--deep);display:flex;align-items:center;justify-content:center;gap:12px;font:800 20px/1 var(--num);color:var(--mut);text-align:center;padding:0 8px}
+#seam .v{font-size:38px;font-weight:900;color:var(--paper)}#seam .v.k{color:var(--glow)}#seam .v.r{color:var(--hit)}
+.c{position:relative;display:block;width:var(--cw);height:calc(var(--cw)*1.397);border-radius:calc(var(--cw)*.05);transition:transform .22s;background:#20343c}
+.c .f{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--k,#456);color:#fff;padding:7% 8%;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font:800 calc(var(--cw)*.15)/1 var(--num)}
+.c .f u{text-decoration:none;display:flex;justify-content:space-between;font-size:1.35em}
+.c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.c.rest{transform:rotate(90deg) scale(.716)}.c.rest img{filter:brightness(.72)}
+.bk{border-radius:calc(var(--cw)*.05);background:repeating-linear-gradient(45deg,#2b3d72 0 5px,#263666 5px 10px);border:2px solid #d8b45a}
+.c.can{box-shadow:0 0 0 3px var(--glow),0 0 14px #5fe0ff88}.c.tgt{box-shadow:0 0 0 4px var(--hit),0 0 18px #ff5b4aaa}.c.sel{box-shadow:0 0 0 4px var(--paper)}
+.pw{position:absolute;left:50%;top:-5px;transform:translateX(-50%);background:var(--paper);color:var(--ink);font:900 calc(var(--cw)*.21)/1 var(--num);padding:2px 6px;border-radius:4px;white-space:nowrap;z-index:2}
+.rest .pw{top:14%;transform:translateX(-50%) rotate(-90deg) scale(1.35)}.rest .dn_{transform:rotate(-90deg) scale(1.35)}.rest .tag{bottom:40%}.pw.up{background:var(--glow)}.pw.dn{background:var(--hit);color:#fff}
+.dn_{position:absolute;right:-4px;bottom:-4px;background:var(--don);color:var(--ink);font:900 calc(var(--cw)*.19)/1 var(--num);padding:3px 5px;border-radius:4px;z-index:2}
+.tag{position:absolute;left:0;right:0;bottom:22%;background:#081419dd;font:700 max(10px,calc(var(--cw)*.12))/1.15 var(--body);padding:3px 2px;text-align:center;z-index:2;color:var(--paper)}
+.cnt{position:absolute;right:-3px;bottom:-3px;background:var(--deep);color:var(--paper);font:900 calc(var(--cw)*.24)/1 var(--num);padding:3px 6px;border-radius:4px;z-index:2}
+.lbl{position:absolute;top:-1px;left:0;right:0;text-align:center;z-index:2;font-size:max(10px,calc(var(--cw)*.12));font-weight:700;background:#081419cc;color:var(--paper);border-radius:4px 4px 0 0}
+.dona{align-content:center;gap:4px}.dg{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:88%}
+.dg i{aspect-ratio:.72;border-radius:2px;background:#ffffff18}.dg i.a{background:var(--don)}.dg i.r{background:#8b7a45;transform:rotate(90deg) scale(.72)}.dona b{font:900 calc(var(--cw)*.24)/1 var(--num);color:var(--don)}.dona small{font-size:max(10px,calc(var(--cw)*.115));color:var(--mut);line-height:1.1;text-align:center}
+.hand{display:flex;justify-content:center;padding:14px 6px 4px;--cw:min(108px,8.4vw)}
+#hand{grid-area:hand}#ohand{grid-area:ohand;--cw:72px;flex-wrap:nowrap}
+.hand .c{flex:0 1 auto;margin-right:var(--ov,0);transition:transform .15s}.hand .c:last-child{margin-right:0;flex:none}
+@media(hover:hover){.hand .c:hover{transform:translateY(-12px);z-index:3}}
+.hl{font-weight:700;font-size:14px;color:var(--mut);text-align:center}
+#dock{grid-area:dock;display:flex;flex-direction:column;gap:10px;padding-top:8px;min-height:0}
+#prompt{background:var(--paper);color:var(--ink);border-radius:8px;padding:12px 14px}
+#prompt p{margin:0;font-weight:700;font-size:17px;line-height:1.25}#prompt small{color:#48606a;display:block;font-size:14px}
+#prompt .row{margin-top:10px}#prompt .btn{background:#d9e4e0}#prompt .btn.p{background:var(--ink);color:var(--paper)}
+#prompt.op{background:#22454f;color:var(--paper)}#prompt.op small{color:var(--mut)}
+#log{flex:1;overflow:auto;font-size:14.5px;background:#122a34;border-radius:8px;padding:10px 12px;margin:0;list-style:none;min-height:60px}
+#log li{padding:3px 0}#log .t{font:800 19px var(--num);margin-top:8px;color:var(--don)}#log .x{color:var(--mut);padding-left:14px}#log .e{color:#a9d3df}
+#pop{position:fixed;z-index:30;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;background:var(--deep);padding:8px;border-radius:10px;max-width:280px;box-shadow:0 8px 30px #000a}
+#arrow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#modal{position:fixed;inset:0;z-index:40;background:#050d11cc;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:16px}
+#modal>div{background:#16323c;border-radius:12px;padding:20px;max-width:min(860px,100%);max-height:88dvh;overflow:auto;width:max-content}
+#modal h2{font-size:34px;margin-bottom:8px}#modal p{margin:0 0 12px;max-width:62ch}
+.grid{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;--cw:clamp(84px,22vw,128px)}.grid .c.off{opacity:.45}
+.read{display:flex;gap:18px;--cw:clamp(130px,36vw,270px);align-items:flex-start}
+@media(max-width:899px){
+#game{height:auto;min-height:100dvh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"brief" "ohand" "mats" "hand" "dock";gap:0;padding:max(6px,env(safe-area-inset-top)) 6px 0;--cw:min(calc((100vw - 74px)/6),92px)}
+#insp{display:none}#brief{display:flex;align-items:center;gap:8px;justify-content:space-between}#brief p{display:none}#brief h2{font-size:22px;margin:0;order:-1}
+#bar{flex-wrap:nowrap}#bar .btn{min-height:42px;flex:none;padding:4px 9px;font-size:14px}
+.mat{gap:6px;padding:7px;justify-content:center}#seam{height:38px;font-size:16px}#seam .v{font-size:30px}
+#ohand{--cw:40px;padding:6px 6px 6px}.hl{font-size:12.5px}#hand{--cw:min(84px,21vw);padding:12px 6px 8px}
+#dock{padding:0 0 max(8px,env(safe-area-inset-bottom));gap:6px}#prompt{position:sticky;bottom:6px;z-index:10;padding:10px 12px}#prompt p{font-size:16px}#log{max-height:180px;flex:none}
+.days{grid-template-columns:1fr}.pz{height:170px}.read{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main id="home">
+<header><div><h1>Lethal Check</h1><p>Three boards a day. Work out if you can win right now, or if you need to hold for one more turn first.</p></div><div class="streak" id="streak"></div></header>
+<div class="days" id="days"></div>
+<h2>Practise a leader</h2><div class="row" id="prac"></div>
+<h2>Past days</h2><div class="arch" id="arch"></div>
+</main>
+<main id="game" hidden>
+<section id="brief"><h2 id="ttl"></h2><div id="bar"><button class="btn s" id="bExit">Exit</button><button class="btn s" id="bUndo">Undo</button><button class="btn s" id="bRe">Restart</button><button class="btn s" id="bHint">Hint</button></div><p id="obj"></p></section>
+<section id="insp" aria-live="off"></section>
+<section id="ohw" style="grid-area:ohand"><div class="hand" id="ohand"></div><div class="hl" id="ohl"></div></section>
+<section id="mats"><div class="mat o" id="mo"></div><div id="seam" aria-live="polite"></div><div class="mat m" id="mm"></div></section>
+<section id="hw" style="grid-area:hand"><div class="hand" id="hand"></div><div class="hl" id="hl"></div></section>
+<section id="dock"><div id="prompt" aria-live="polite"></div><ol id="log" aria-label="Turn log"></ol></section>
+</main>
+<svg id="arrow" aria-hidden="true"></svg><div id="pop" hidden></div><div id="modal" hidden></div>
+<script>
+const CARDS=/*CARDS*/,IMG=/*IMG*/,BANK=/*BANK*/,WASM="/*WASM*/",START="2026-12-23";
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const OP={END:0,PLAY:1,ACT:2,ATK:3,DON:4,PASS:5,PICK:6,TGT:7,YES:8,REACT:9,BLOCK:10,CTR:11,OPT:12,LIFE:13};
+const F={TRASH:1,LOOK:2,PT:3,REVIVE:4,TGT:5,CPLIFE:6,PH:7,LIN:8,OPTT:9,STREU:10,TRIG:11,SPT:13,ORDER:15,FULL:16,REPL:17,YN:20};
+const NC=CARDS.length,PSZ=158+NC,TOP=PSZ*2,FR=TOP+12;
+const wb=b64(WASM);let E,mem;
+/* the solver runs in a background worker; where the page isn't allowed one (locked-down previews) it runs in the page */
+function solver(post){let E,q=[];const handle=async d=>{if(d.wasm){E=(await WebAssembly.instantiate(d.wasm)).instance.exports;q.forEach(run);q=0;return}q?q.push(d):run(d)};
+function set(s){new Uint8Array(E.memory.buffer).set(s,E.st())}
+function mv(i){const m=new Uint8Array(E.memory.buffer),p=E.mv()+i*4;return[m[p],m[p+1],m[p+2],m[p+3]]}
+let last;function run(d){if(d.pz!==last){E.ttclear();last=d.pz}let r=null;if(d.t=='reply'){set(d.s);r=mv(E.reply(700))}
+else if(d.t=='best'){set(d.s);const i=E.best(6000);r=i<0?null:mv(i)}
+else if(d.t=='turning'){/* the start is a proven win; find the last position that still was (binary search) */let lo=0,hi=d.h.length;while(hi-lo>1){const m=lo+hi>>1;set(d.h[m]);if(E.judge(2500)==1)lo=m;else hi=m}r={i:lo}}
+post({id:d.id,r})};return handle}
+let wid=0,W=null,local=null;const wait={},sent={},got=d=>{const f=wait[d.id];delete wait[d.id];delete sent[d.id];f&&f(d.r)};
+function goLocal(){if(local)return;W=null;local=solver(got);local({wasm:wb});for(const k in sent)setTimeout(()=>sent[k]&&local(sent[k]),30)}
+try{W=new Worker(URL.createObjectURL(new Blob([`const handle=(${solver})(m=>postMessage(m));onmessage=e=>handle(e.data)`],{type:'text/javascript'})));W.onmessage=e=>got(e.data);W.onerror=e=>{e.preventDefault&&e.preventDefault();goLocal()}}catch{goLocal()}
+const ask=(t,o)=>new Promise(r=>{const id=++wid;wait[id]=r;const m=sent[id]={id,t,pz:cur,...o};W?W.postMessage(m):setTimeout(()=>local(m),30)});
+/* engine access */
+const U=()=>new Uint8Array(E.memory.buffer),get=()=>U().slice(E.st(),E.st()+E.stsize()),put=s=>U().set(s,E.st());
+const legal=ui=>{const n=E.legal(ui),m=U(),p=E.mv(),o=[];for(let i=0;i<n;i++)o.push([m[p+i*4],m[p+i*4+1],m[p+i*4+2],m[p+i*4+3]]);return o};
+const sg=x=>x>127?x-256:x;
+function view(b){const pl=p=>{const o=p*PSZ,ch=k=>({card:b[k],uid:b[k+1],rest:b[k+2],don:b[k+3],played:b[k+4],kw:b[k+5],once:b[k+6],noatk:b[k+7],pow:sg(b[k+8]),bpow:sg(b[k+9])});
+ const v={ld:ch(o),ch:[],stage:b[o+61],strest:b[o+62],hand:[...b.slice(o+70,o+70+b[o+63])],life:[...b.slice(o+94,o+94+b[o+64])],lup:[...b.slice(o+106,o+106+b[o+64])],deck:[...b.slice(o+118,o+118+b[o+65])],da:b[o+66],dr:b[o+67],dd:b[o+68],trash:[]};
+ for(let i=0;i<b[o+60];i++)v.ch.push(ch(o+10+i*10));for(let c=1;c<NC;c++)for(let i=0;i<b[o+158+c];i++)v.trash.push(c);return v};
+ const nf=b[TOP+5],k=FR+(nf-1)*5;return{P:[pl(0),pl(1)],turn:b[TOP],tn:b[TOP+1],over:b[TOP+2],bs:b[TOP+6],ba:b[TOP+7],bt:b[TOP+8],fr:nf?{k:b[k],p:b[k+1],a:b[k+2],b:b[k+3],c:b[k+4]}:null}}
+const nm=c=>CARDS[c].name,findU=(v,u)=>{for(const p of[0,1]){if(v.P[p].ld.uid==u)return[v.P[p].ld,p];const c=v.P[p].ch.find(x=>x.uid==u);if(c)return[c,p]}return u==3||u==4?[{card:v.P[u-3].stage,uid:u},u-3]:null};
+const un=(v,u)=>{const r=findU(v,u);return r?nm(r[0].card)+(u<3?' (Leader)':''):'card'};
+/* ---- storage ---- */
+let DB={r:{}};try{DB=JSON.parse(localStorage.getItem('lethal-check'))||DB}catch{}
+const save=()=>{try{localStorage.setItem('lethal-check',JSON.stringify(DB))}catch{}};
+const day0=new Date(START+'T00:00'),dayN=()=>{const t=new Date;return Math.max(0,Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-day0)/864e5))};
+const buckets=[0,1,2].map(d=>BANK.map((p,i)=>i).filter(i=>BANK[i].d==d));
+const daily=n=>buckets.map(b=>b[n%b.length]);
+const DIFF=['Easy','Medium','Hard'],LEAD={1:'Gunko',2:'Spandam',3:'Xebec'},RES={win:'Solved',late:'Won late',fail:'Try again'};
+const tn=i=>{const s=view(BANK[i].b||(BANK[i].b=b64(BANK[i].s)));return s};
+function tile(i){const v=tn(i),a=v.P[0],o=v.P[1],r=DB.r[BANK[i].id],bg=c=>`style="background-image:url('${IMG[CARDS[c].code]}')"`;
+ return`<button class="pz ${r||''}" data-p="${i}"><i class="a" ${bg(a.ld.card)}></i><i class="b" ${bg(o.ld.card)}></i><b>${r?RES[r]:DIFF[BANK[i].d]}</b><div><h3>${LEAD[a.ld.card]} vs ${LEAD[o.ld.card]}</h3><span>You have ${a.life.length} life and ${a.da} DON!!. They have ${o.life.length} life.</span></div></button>`}
+function home(){$('game').hidden=true;$('home').hidden=false;document.body.style.overflow='';closePop();$('arrow').innerHTML='';const n=dayN();$('days').innerHTML=daily(n).map(tile).join('');
+ let s=0;for(let d=n;d>=0;d--){const ok=daily(d).every(i=>DB.r[BANK[i].id]=='win'||DB.r[BANK[i].id]=='late');if(ok)s++;else if(d<n)break}
+ const all=Object.values(DB.r).filter(x=>x=='win').length;$('streak').textContent=`${s} day streak, ${all} solved`;
+ $('prac').innerHTML=[1,2,3].map(l=>`<button class="btn" data-l="${l}">${LEAD[l]}</button>`).join('')+'<button class="btn" data-l="0">Any leader</button>';
+ $('arch').innerHTML=n?Array.from({length:Math.min(n,30)},(_,k)=>n-1-k).map(d=>{const t=new Date(day0);t.setDate(t.getDate()+d);return`<div><p>${t.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</p><div class="row">${daily(d).map((i,k)=>`<button class="dot ${DB.r[BANK[i].id]||''}" data-p="${i}" aria-label="${DIFF[k]} puzzle">${DIFF[k][0]}</button>`).join('')}</div></div>`}).join(''):'<p style="grid-column:1/-1;margin:0;color:var(--mut)">Today is day one. Finished days collect here so you can replay them.</p>'}
+$('home').onclick=e=>{const p=e.target.closest('[data-p]'),l=e.target.closest('[data-l]');if(p)start(+p.dataset.p);if(l){const k=+l.dataset.l,mine=BANK.map((_,i)=>i).filter(i=>!k||tn(i).P[0].ld.card==k),un=mine.filter(i=>!DB.r[BANK[i].id]),pool=un.length?un:mine;start(pool[Math.random()*pool.length|0])}};
+/* ---- game ---- */
+let cur,hist,log,sel,mode,busy,token=0,ended,hintN;
+const COL={Black:'#33383d',Purple:'#5f3f86',Yellow:'#9a7a16',Blue:'#1f5f96',Green:'#2c7050',Red:'#a03630'};
+const face=c=>{const k=CARDS[c];return`<span class="f" style="--k:${COL[k.color.split('/')[0]]}"><u><span>${k.type=='LEADER'?'':k.cost}</span><span>${k.power||''}</span></u><span>${esc(k.name)}</span></span><img src="${IMG[k.code]}" alt="" loading="eager" onerror="if(!this.dataset.x){this.dataset.x=1;this.src='assets/cards/${k.code}.png'}else this.remove()">`};
+const cardB=(c,cls='',att='',inner='')=>`<button class="c ${cls}" data-c="${c}" ${att} aria-label="${esc(nm(c))}">${face(c)}${inner}</button>`;
+function start(i){cur=i;put(tn(i)&&BANK[i].b);hist=[];log=[];sel=mode=null;ended=false;hintN=0;token++;busy=false;$('home').hidden=true;$('game').hidden=false;scrollTo(0,0);closeModal();closePop();const v=view(get());$('ttl').textContent=`${LEAD[v.P[0].ld.card]} vs ${LEAD[v.P[1].ld.card]}`;
+ $('obj').textContent='Win by the end of turn 3: your turn, their turn, your turn. Nothing is hidden. Tap Life, a deck or a trash to see the cards in order.';log.push(['t','Turn 1: you']);inspect(v.P[0].ld.card);draw()}
+const TXT={[F.TRASH]:f=>`Trash ${f.a} card${f.a>1?'s':''} from your hand`,[F.LOOK]:f=>f.b==5?'Put 1 of these on top of your Life':'Choose 1 card to add to your hand',[F.PT]:()=>'Play a Character from your trash',[F.REVIVE]:f=>`Bring ${nm(f.a)} back from the trash?`,[F.CPLIFE]:()=>'Add a CP card from your hand to your Life',[F.PH]:f=>`Play a Rocks Pirates card from hand (${f.a} cost left)`,[F.LIN]:()=>'Charlotte Linlin: choose one',[F.OPTT]:f=>`${nm(f.a)}: trash 1 card to use the effect?`,[F.STREU]:()=>'Streusen: where do these 2 cards go? Then draw 1.',[F.TRIG]:f=>`${nm(f.a)} has a Trigger. Use it?`,[F.SPT]:()=>'Reveal a CP card and use its Trigger',[F.ORDER]:()=>'Which effect first?',[F.FULL]:()=>'Your board is full. Choose a Character to trash.',[F.REPL]:f=>'Kyo: trash 2 cards to keep the Character?',[F.YN]:f=>`${nm(f.a)}: return 1 DON!! to use the effect?`,
+ [F.TGT]:f=>['K.O. a Character (cost 4 or less)','K.O. a Character (cost 5 or less)','K.O. a Character (cost 5 or less)','K.O. or rest a Character (cost 6 or less)','K.O. a Character (cost 2 or less)','Bottom of deck: a Character (cost 8 or less)','Bottom of deck: a Character (cost 5 or less)','Return a Character to hand (cost 6 or less)','Stop a Character from attacking (cost 6 or less)','Stop a Character from attacking','Stop a Character from attacking (7000 or less)','Stop another from attacking (5000 or less)','Give a Character −3000','Rest a Leader or Character','Rest a Character','Negate a Character’s effect'][f.a]};
+const kw={1:'Rush',2:'Banish',4:'Unblockable'};
+function describe(v,m,p){const[o,a,b,c]=m,me=p?'They':'You',f=v.fr;switch(o){case OP.END:return`${me} end the turn`;case OP.PLAY:return`${me} play ${nm(a)}`;case OP.DON:return`${me} give 1 DON!! to ${un(v,a)}`;
+ case OP.ATK:return`${un(v,a)} attacks ${un(v,b)}${c?` with ${c} DON!!`:''}`;
+ case OP.ACT:{const[x]=findU(v,a);return CARDS[x.card].code=='OP18-085'?`Cerberus gives Saint Shamrock ${kw[b]}`:`${me} activate ${un(v,a)}${b?`, trashing ${nm(b)}`:''}`}
+ case OP.REACT:return`${un(v,a)} effect, trashing ${nm(b)}`;case OP.BLOCK:return`${un(v,a)} blocks`;case OP.CTR:return`${me} counter with ${nm(a)}`;
+ case OP.PASS:return f?`${me} decline`:v.bs==3?`${me} don’t block`:v.bs==4?(p?'No more counters':'You stop countering'):'';
+ case OP.PICK:return f&&f.k==F.TRASH?`${me} trash ${nm(a)}`:f&&f.k==F.PT?`${me} play ${nm(a)} from the trash`:`${me} choose ${nm(a)}`;case OP.TGT:return`${me} choose ${un(v,a)}`;case OP.YES:return f?({[F.TRIG]:`${me} use the Trigger on ${nm(f.a)}`,[F.REVIVE]:`${nm(f.a)} comes back`}[f.k]||`${me} use the effect`):'';case OP.LIFE:return`${me} add ${nm(a)} to the ${b?'bottom':'top'} of Life`;case OP.OPT:return optT(f,a,v)}return''}
+const optT=(f,a,v)=>f.k==F.LIN?['They let the attacker’s side draw 2','Trash 2 cards from hand'][a]:f.k==F.ORDER?['Leader effect first (draw 2, trash 1)',nm(f.a)+' first'][a]:['Top, same order','Top, swapped','Bottom of deck'][a];
+function diff(a,b){for(const p of[0,1]){const x=a.P[p],y=b.P[p],w=p?'They':'You',ids=new Set(y.ch.map(c=>c.uid)),was=new Set(x.ch.map(c=>c.uid));for(const c of x.ch)if(!ids.has(c.uid))log.push(['x',`${nm(c.card)} leaves the field`]);for(const c of y.ch)if(!was.has(c.uid))log.push(['x',`${nm(c.card)} enters the field`]);
+ if(y.life.length!=x.life.length)log.push(['x',`${p?'Their':'Your'} Life: ${x.life.length} to ${y.life.length}`]);const d=x.deck.length-y.deck.length;if(d>0&&y.hand.length>x.hand.length-1)log.push(['x',`${w} drew or looked: ${d} card${d>1?'s':''} off the deck`])}
+ if(b.tn!=a.tn&&!b.over)log.push(['t',b.tn==1?'Turn 2: opponent':'Turn 3: you, last turn'])}
+function act(m,p=0){const s=get(),v=view(s);if(p==0)hist.push({s,n:log.length,m});const t=describe(v,m,p);if(t)log.push([p?'e':'',t]);E.apply(...m);diff(v,view(get()));sel=mode=null;closePop();draw()}
+async function step(){const v=view(get());if(v.over)return finish(v);if(E.who()==1&&!busy){busy=true;const my=token;const t0=Date.now();const m=await ask('reply',{s:get()});if(my!=token)return;setTimeout(()=>{if(my!=token)return;busy=false;act(m,1)},Math.max(0,650-(Date.now()-t0)))}}
+function finish(v){if(ended)return;ended=true;const win=v.over==1,pz=BANK[cur],late=win&&pz.k==1&&v.tn>0,r=win?(late?'late':'win'):'fail',old=DB.r[pz.id];if(!(old=='win'||(old=='late'&&r=='fail')))DB.r[pz.id]=r;save();
+ const head=win?(late?'You won, one turn late':v.tn?'Held, then lethal':'Lethal'):'No win this time';
+ const why=win?(late?'It works, but this board had guaranteed lethal on turn 1. In a real game you gave them a turn they shouldn’t get.':v.tn?'Correct. There was no guaranteed lethal on turn 1, so setting up first was the right call.':pz.k==1?'Correct. The win was there on turn 1 against every defence.':'You found it.'):v.tn>=3||v.P[0].life.length||v.tn!=1?'You ran out of turns before landing the last hit.':'They got lethal on you first.';
+ const my=token;setTimeout(()=>my==token&&modal(`<h2>${head}</h2><p>${why}</p><p id="tp">${win?'':'Finding the move where the win slipped away…'}</p><div class="row"><button class="btn ${win?'p':''}" data-m="home">Back to puzzles</button><button class="btn" data-m="re">Restart</button><span id="tpb"></span></div>`),500);if(!win)turning()}
+async function turning(){const my=token,h=hist.map(x=>x.s),r=(await Promise.all([ask('turning',{h}),new Promise(z=>setTimeout(z,700))]))[0];if(my!=token||!$('tp'))return;if(!r){$('tp').textContent='The checker couldn’t pin down one move. Try the board again from the start.';return}
+ const v=view(h[r.i]),mine=describe(v,hist[r.i].m,0);$('tp').innerHTML=`The win was still there until turn ${v.tn+1}, when you chose: <b>${esc(mine)}</b>.<br><span id="bst"></span>`;
+ $('tpb').innerHTML='<button class="btn p" data-m="back">Go back to that move</button> <button class="btn" data-m="show">Show a winning move</button>';$('tpb').dataset.i=r.i}
+async function showBest(){const my=token,s=hist[+$('tpb').dataset.i].s,v=view(s);$('bst').textContent='Checking every line…';const m=await ask('best',{s});if(my==token&&$('bst'))$('bst').textContent=m?'A winning move there: '+describe(v,m,0)+'.':'This one takes too long to check here. Go back and try it.'}
+function back(i){const h=hist[i];put(h.s);log.length=h.n;hist.length=i;sel=mode=null;ended=false;busy=false;token++;closePop();closeModal();draw()}
+$('bExit').onclick=()=>{token++;home()};$('bUndo').onclick=()=>hist.length&&back(hist.length-1);$('bRe').onclick=()=>start(cur);
+$('bHint').onclick=async()=>{const v=view(get());if(v.over||E.who())return;if(!hintN){hintN=1;const k=BANK[cur].k;modal(`<h2>First hint</h2><p>${k==1?'You can win this turn, against any defence.':'There’s no guaranteed win this turn. Set up so you survive their turn and win on turn 3.'}</p><p>Ask again to see the next move.</p><div class="row"><button class="btn p" data-m="x">Keep playing</button></div>`);return}
+ modal('<h2>Next move</h2><p id="hm">Checking every line. Hard boards can take a few seconds.</p><div class="row"><button class="btn p" data-m="x">Keep playing</button></div>');const my=token,m=await ask('best',{s:get()});if(my==token&&$('hm'))$('hm').textContent=m?describe(v,m,0)+'.':'No guaranteed win is left from here. Undo a move or two, then ask again.'};
+/* ---- drawing ---- */
+const moves=()=>E.who()==0&&!busy?legal(1):[];
+function chB(v,x,p,L,glow){const k=CARDS[x.card],pw=E.pw(x.uid),base=k.power/1000,tg=x.noatk?'Can’t attack':(x.kw&8)?'Negated':[1,2,4].filter(b=>x.kw&b).map(b=>kw[b]).join(', ')||(!L&&x.played&&v.turn==p&&!(x.kw&1)&&k.code!='OP18-111'?'Just played':'');
+ return cardB(x.card,(x.rest?'rest ':'')+(glow[x.uid]||'')+(sel==x.uid?' sel':''),`data-u="${x.uid}"`,`<span class="pw ${pw>base?'up':pw<base?'dn':''}">${pw*1000}</span>${x.don?`<span class="dn_">+${x.don}</span>`:''}${tg?`<span class="tag">${tg}</span>`:''}`)}
+function mat(v,p,glow){const q=v.P[p],don=q.da+q.dr,back=(n,l,t)=>`<button class="slot" data-pile="${t}${p}"><span class="lbl">${l}</span>${n?'<span class="bk" style="position:absolute;inset:0"></span>':''}<span class="cnt">${n}</span></button>`,
+ tr=q.trash.length?`<button class="slot" data-pile="t${p}"><span class="c" style="pointer-events:none">${face(q.trash[q.trash.length-1])}</span><span class="lbl">Trash</span><span class="cnt">${q.trash.length}</span></button>`:'<div class="slot">Trash</div>',
+ st=q.stage?`<div class="slot">${cardB(q.stage,(q.strest?'rest ':'')+(glow[3+p]||''),`data-u="${3+p}"`)}</div>`:'<div class="slot">Stage</div>',
+ life=`<button class="slot life" data-pile="l${p}"><span>Life</span><span class="n">${q.life.length}</span><span class="stk">${q.life.map((c,i)=>q.lup[i]?`<span class="bk" style="top:${i*22}%;background:var(--paper);color:var(--ink);font:700 11px/1.1 var(--body);padding:3px">${esc(nm(c))}</span>`:`<span class="bk" style="top:${i*22}%"></span>`).join('')}</span></button>`,
+ dn=`<div class="slot dona"><b>${q.da} DON!!</b><span class="dg">${Array.from({length:10},(_,i)=>`<i class="${i<q.da?'a':i<don?'r':''}"></i>`).join('')}</span><small>${q.dr} rested, ${q.dd} in deck</small></div>`,
+ chars=Array.from({length:5},(_,i)=>`<div class="slot">${q.ch[i]?chB(v,q.ch[i],p,0,glow):''}</div>`).join(''),core=back(q.deck.length,'Deck','d')+tr+`<div class="slot">${chB(v,q.ld,p,1,glow)}</div>`+st+dn;
+ return p?core+life+chars:life+chars+core}
+function draw(){const v=view(get()),ms=v.over?[]:moves(),glow={},hg={};const f=v.fr,main=!f&&!v.bs&&v.turn==0;
+ if(mode){for(const m of ms)if(m[0]==OP.ATK&&m[1]==mode)glow[m[2]]='tgt'}
+ else for(const m of ms){if(m[0]==OP.ACT||m[0]==OP.ATK||m[0]==OP.BLOCK||m[0]==OP.REACT)glow[m[1]]='can';if(m[0]==OP.TGT)glow[m[1]]='tgt';if([OP.PLAY,OP.CTR,OP.LIFE].includes(m[0])||(m[0]==OP.PICK&&f&&f.k!=F.LOOK&&f.k!=F.PT))hg[m[1]]=1}
+ $('mo').innerHTML=mat(v,1,glow);$('mm').innerHTML=mat(v,0,glow);
+ const seen={};const H=(id,q,w,g)=>{const el=$(id),n=q.length;el.innerHTML=q.map((c,i)=>cardB(c,(g&&hg[c]?'can':'')+(g&&sel=='h'+i?' sel':''),`data-h="${i}" data-w="${w}"`)).join('');requestAnimationFrame(()=>{const cw=el.firstElementChild?.offsetWidth||0,room=el.clientWidth-12;el.style.setProperty('--ov',n>1?Math.min(6,(room-cw*n)/(n-1))+'px':'0')})};
+ H('hand',v.P[0].hand,0,1);H('ohand',v.P[1].hand,1,0);$('hl').textContent=`Your hand (${v.P[0].hand.length})`;$('ohl').textContent=`Their hand (${v.P[1].hand.length})`;
+ /* seam: the arithmetic of the current battle */
+ let sm;if(v.bs&&findU(v,v.ba)&&findU(v,v.bt)){const a=E.pw(v.ba)*1000,d=E.pw(v.bt)*1000;sm=`<span>${esc(un(v,v.ba))}</span><span class="v ${a>=d?'k':''}">${a}</span><span>into</span><span class="v ${a>=d?'r':''}">${d}</span><span>${esc(un(v,v.bt))}</span>`}
+ else{const n=v.P[v.turn?0:1].life.length+1;sm=`<span>Turn ${Math.min(3,v.tn+1)} of 3</span><span class="v">${n}</span><span>hit${n>1?'s':''} ${v.turn?'to beat you':'to win'}</span>`}$('seam').innerHTML=sm;
+ $('log').innerHTML=log.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join('');$('log').scrollTop=1e6;
+ $('bUndo').disabled=!hist.length;prompt_(v,ms);arrow(v);step()}
+function prompt_(v,ms){const el=$('prompt'),f=v.fr;let t='',s='',b=[];el.className='';if(v.over){t=v.over==1?'You win':'Puzzle over'}else if(E.who()==1||busy){el.className='op';t='Opponent is deciding';s='They always look for the reply that stops you.'}
+ else if(f){t=TXT[f.k]?TXT[f.k](f):'Choose';for(const m of ms){if(m[0]==OP.PASS)b.push([f.k==F.TRIG?'Take it to hand':'Skip',m]);if(m[0]==OP.YES)b.push(['Yes',m,1]);if(m[0]==OP.OPT)b.push([f.k==F.LIN?['Opponent draws 2','Trash 2 of your cards'][m[1]]:optT(f,m[1],v),m])}
+  if(f.k==F.LOOK||f.k==F.PT)b.unshift(['Open cards','pick',1]);else if([F.TRASH,F.OPTT,F.CPLIFE,F.PH,F.SPT].includes(f.k))s='Tap a glowing card in your hand.';else if(f.k==F.TGT||f.k==F.FULL)s='Tap a red card on the field.';else if(f.k==F.STREU){const d=v.P[0].deck;s=`First: ${nm(d[0])}. Second: ${nm(d[1])}.`}else if(f.k==F.TRIG)s=CARDS[f.a].trigger.replace('[Trigger] ','')}
+ else if(v.bs){const pass=ms.find(m=>m[0]==OP.PASS);t={1:'When attacking: use an effect?',2:'They attack. Use an effect?',3:'Block?',4:'Counter?'}[v.bs];s={1:'Tap a glowing card, or go on.',2:'Tap a glowing card, or go on.',3:'Tap a glowing blocker.',4:'Tap glowing cards in your hand to add power.'}[v.bs];if(pass)b.push([{1:'Go on',2:'Go on',3:'Don’t block',4:'Done'}[v.bs],pass,1])}
+ else if(mode){t=`Attack with ${un(v,mode)}`;s='Tap a red target.';b.push(['Cancel','cancel'])}
+ else{t=v.tn?'Last turn: finish it':'Your turn';s=v.tn?'If they survive this turn, the puzzle is lost.':'Tap a glowing card to see what it can do.';b.push(['End turn',[0,0,0,0],1])}
+ el.innerHTML=`<p>${esc(t)}</p>${s?`<small>${esc(s)}</small>`:''}${b.length?'<div class="row"></div>':''}`;b.forEach(([l,m,p])=>{const x=document.createElement('button');x.className='btn'+(p?' p':'');x.textContent=l;x.onclick=()=>m=='pick'?pick(v,ms):m=='cancel'?(mode=null,draw()):act(m);el.lastElementChild.append(x)});
+ if(f&&E.who()==0&&!busy&&(f.k==F.LOOK||f.k==F.PT)&&!v.over)pick(v,ms)}
+function pick(v,ms){const f=v.fr,ok=new Set(ms.filter(m=>m[0]==OP.PICK).map(m=>m[1])),show=f.k==F.LOOK?v.P[0].deck.slice(0,f.a):[...ok];modal(`<h2>${esc(TXT[f.k](f))}</h2>${f.k==F.LOOK?`<p>${f.b==5||f.c?'The rest go to the bottom of your deck.':'The rest go to your trash.'}</p>`:''}<div class="grid">${show.map(c=>cardB(c,ok.has(c)?'can':'off',ok.has(c)?`data-k="${c}"`:'')).join('')}</div><div class="row"><button class="btn" data-m="skip">Take none</button><button class="btn" data-m="x">Look at the board</button></div>`)}
+function arrow(v){const el=$('arrow');el.innerHTML='';if(!v.bs)return;requestAnimationFrame(()=>{const a=document.querySelector(`[data-u="${v.ba}"]`),b=document.querySelector(`[data-u="${v.bt}"]`);if(!a||!b)return;const c=r=>{r=r.getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]},[x,y]=c(a),[X,Y]=c(b);el.innerHTML=`<defs><marker id="ah" markerWidth="5" markerHeight="5" refX="3.5" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5z" fill="#fbf3e2"/></marker></defs><line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#fbf3e2" stroke-width="7" stroke-linecap="round" stroke-opacity=".9" marker-end="url(#ah)"/>`})}
+const fmt=t=>esc(t).replace(/\[([^\]]+)\]/g,'<em>[$1]</em>').replace(/\n/g,'</p><p>');
+const cardTxt=c=>{const k=CARDS[c];return`<div class="txt"><h3>${esc(k.name)}</h3><small>${k.code}, ${k.type.toLowerCase()}${k.type=='LEADER'?`, ${k.cost} life`:`, cost ${k.cost}`}${k.power?`, ${k.power} power`:''}${k.counter?`, +${k.counter} Counter`:''}<br>${esc(k.traits)}</small><p>${fmt(k.text=='-'?'No effect.':k.text)}</p>${k.trigger?`<p>${fmt(k.trigger)}</p>`:''}</div>`};
+function inspect(c){$('insp').innerHTML=`<div class="big" style="--cw:min(100%,170px)"><div class="c" style="width:100%;height:auto;aspect-ratio:.716">${face(c)}</div></div>${cardTxt(c)}`}
+function modal(h){$('modal').innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;$('modal').hidden=false;closePop();$('modal').querySelector('.btn')?.focus({preventScroll:true})}
+const closeModal=()=>$('modal').hidden=true,closePop=()=>$('pop').hidden=true;
+const read=c=>modal(`<div class="read"><div class="c">${face(c)}</div>${cardTxt(c)}</div><div class="row" style="margin-top:14px"><button class="btn p" data-m="x">Close</button></div>`);
+$('modal').onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m,k=e.target.closest('[data-k]')?.dataset.k,c=e.target.closest('[data-c]')?.dataset.c;if(k){closeModal();act([OP.PICK,+k,0,0])}else if(m=='home'){closeModal();token++;home()}else if(m=='re'){closeModal();start(cur)}else if(m=='back')back(+$('tpb').dataset.i);else if(m=='show')showBest();else if(m=='skip'){closeModal();act([OP.PASS,0,0,0])}else if(m=='x'||e.target==$('modal')){if(!ended||m)closeModal()}else if(c)read(+c)};
+function pop(el,items){const p=$('pop');p.innerHTML='';items.forEach(([l,fn,pr])=>{const b=document.createElement('button');b.className='btn s'+(pr?' p':'');b.textContent=l;b.onclick=ev=>{ev.stopPropagation();fn()};p.append(b)});p.hidden=false;const r=el.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;p.style.left=Math.max(6,Math.min(innerWidth-w-6,r.x+r.width/2-w/2))+'px';p.style.top=(r.y-h-8>4?r.y-h-8:Math.min(innerHeight-h-6,r.bottom+8))+'px'}
+$('game').addEventListener('mouseover',e=>{const c=e.target.closest('[data-c]');if(c&&matchMedia('(hover:hover) and (min-width:900px)').matches)inspect(+c.dataset.c)});
+$('game').addEventListener('click',e=>{const pile=e.target.closest('[data-pile]'),el=e.target.closest('.c[data-c]');const v=view(get());
+ if(el){const c=+el.dataset.c,ms=v.over?[]:moves(),f=v.fr,rd=['Read card',()=>read(c)];inspect(c);
+  if(el.dataset.u){const u=+el.dataset.u;if(mode){const m=ms.find(m=>m[0]==OP.ATK&&m[1]==mode&&m[2]==u);if(m)return act(m)}
+   const tg=ms.filter(m=>m[0]==OP.TGT&&m[1]==u);if(tg.length==1)return act(tg[0]);if(tg.length>1)return pop(el,tg.map(m=>[m[2]?'Rest it':'K.O. it',()=>act(m),!m[2]]));
+   const it=[],bl=ms.find(m=>m[0]==OP.BLOCK&&m[1]==u);if(bl)return act(bl);
+   const re=ms.filter(m=>m[0]==OP.REACT&&m[1]==u);if(re.length){const ts=[...new Set(re.map(m=>m[3]))];const go=t=>modal(`<h2>Trash a card to use ${esc(nm(c))}</h2><div class="grid">${re.filter(m=>m[3]==t).map(m=>`<button class="c can" data-re="${m[2]}">${face(m[2])}</button>`).join('')}</div><button class="btn" data-m="x">Cancel</button>`)||$('modal').querySelectorAll('[data-re]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();closeModal();act([OP.REACT,u,+b.dataset.re,t])});if(ts.length==1)return go(ts[0]);return pop(el,ts.map(t=>['On '+un(v,t),()=>go(t)]))}
+   sel=u;if(ms.some(m=>m[0]==OP.ATK&&m[1]==u))it.push(['Attack',()=>{mode=u;closePop();draw()},1]);
+   const ac=ms.filter(m=>m[0]==OP.ACT&&m[1]==u);if(ac.length){if(CARDS[c].code=='OP18-085')ac.forEach(m=>it.push([kw[m[2]]+' to Shamrock',()=>act(m)]));else if(ac[0][2])it.push(['Activate',()=>{modal(`<h2>Trash a card to activate</h2><div class="grid">${ac.map(m=>`<button class="c can" data-re="${m[2]}">${face(m[2])}</button>`).join('')}</div><button class="btn" data-m="x">Cancel</button>`);$('modal').querySelectorAll('[data-re]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();closeModal();act([OP.ACT,u,+b.dataset.re,0])})}]);else it.push(['Activate',()=>act(ac[0])])}
+   if(ms.some(m=>m[0]==OP.DON&&m[1]==u))it.push(['Give 1 DON!!',()=>{act([OP.DON,u,0,0]);const n=document.querySelector(`.c[data-u="${u}"]`);n&&n.click()}]);it.push(rd);return pop(el,it)}
+  if(el.dataset.w=='0'){const w=ms.filter(m=>m[1]==c&&([OP.PLAY,OP.CTR,OP.LIFE].includes(m[0])||(m[0]==OP.PICK&&f&&f.k!=F.LOOK&&f.k!=F.PT)));const it=w.map(m=>[m[0]==OP.PLAY?(m[2]?`Play on ${un(v,m[2])}`:`Play for ${E.pcost(0,c)} DON!!`):m[0]==OP.CTR?(m[2]?`Counter, trash ${nm(m[2])}`:`Counter +${E.ctrv(0,c)*1000}`):m[0]==OP.LIFE?(m[2]?'Bottom of Life':'Top of Life'):f.k==F.TRASH||f.k==F.OPTT?'Trash this':f.k==F.PH?'Play this':'Use this',()=>act(m),1]);it.push(rd);return pop(el,it)}
+  return pop(el,[rd])}
+ if(pile){const[t,p]=pile.dataset.pile,q=v.P[+p],own=+p?'Their':'Your',L=t=='l'?q.life:t=='d'?q.deck.slice(0,12):q.trash;return modal(`<h2>${own} ${{l:'Life',d:'deck',t:'trash'}[t]}</h2><p>${{l:'The first card is the next one taken as damage.',d:'The first card is the next draw. Showing the top 12.',t:'Everything in the trash.'}[t]}</p><div class="grid">${L.map(c=>cardB(c)).join('')||'<p>Empty.</p>'}</div><div class="row"><button class="btn p" data-m="x">Close</button></div>`)}
+ if(!e.target.closest('#prompt')){closePop();if(sel||mode){sel=mode=null;draw()}}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){closePop();if(!ended)closeModal();if(mode){mode=null;draw()}}if((e.key=='z'||e.key=='Z')&&!$('game').hidden&&hist.length)back(hist.length-1)});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!$('game').hidden){closePop();const v=view(get());arrow(v)}},120)});addEventListener('scroll',()=>{closePop();if(!$('game').hidden)arrow(view(get()))},{passive:true});
+WebAssembly.instantiate(wb).then(r=>{E=r.instance.exports;W&&W.postMessage({wasm:wb});window.LC={start,get,put,view,legal,act,E:()=>E,busy:()=>busy,hist:()=>hist,ended:()=>ended,ask,OP};home()}).catch(()=>{$('days').innerHTML='<p style="grid-column:1/-1">This preview blocks the puzzle engine. Download the file and open it in Chrome, Edge or Safari.</p>'});
+}
+</script></body></html>
